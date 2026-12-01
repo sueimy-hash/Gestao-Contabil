@@ -1,0 +1,30 @@
+:root{--bg:#fafafa;--surface:#fff;--border:#e0e4e2;--brand:#256050;--brand2:#14352a;--soft:#e8f4ef;--red:#dc2626;--amber:#d97706;--green:#10b981;--text:#191919;--text2:#5a5a5a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--text)}
+#login-screen{min-height:100vh;display:grid;place-items:center}
+.login-box{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:32px;width:min(380px,92vw);display:flex;flex-direction:column;gap:8px}
+.login-box h2{color:var(--brand);margin-bottom:8px}
+input,select{padding:9px 10px;border:1px solid var(--border);border-radius:8px;font:inherit}
+button{padding:9px 14px;border:1px solid var(--border);background:var(--surface);border-radius:8px;cursor:pointer;font:inherit}
+.login-box button{background:var(--brand);color:#fff;border:0;margin-top:8px}
+.login-err{color:var(--red);font-size:13px;min-height:18px}
+#app{display:flex;min-height:100vh}
+.sidebar{width:230px;background:var(--brand2);color:#fff;padding:20px 12px;flex-shrink:0}
+.side-title{font-weight:700;padding:0 10px 16px}
+.nav-item{display:block;width:100%;text-align:left;background:transparent;border:0;color:#cfe3da;padding:10px;border-radius:8px;margin-bottom:2px}
+.nav-item.active,.nav-item:hover{background:rgba(255,255,255,.12);color:#fff}
+main{flex:1;padding:24px;min-width:0}
+header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+header small{color:var(--text2)}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap}
+.sec{display:none}.sec.ativa{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px}
+.card .v{font-size:30px;font-weight:700;color:var(--brand)}.card .v.red{color:var(--red)}
+.card .l{color:var(--text2);font-size:13px;margin-top:4px}
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);font-size:14px}
+th{background:var(--soft);color:var(--brand2)}
+.tag{padding:2px 8px;border-radius:99px;font-size:12px;background:var(--soft)}
+.tag.pendente{background:#fef3c7;color:var(--amber)}.tag.entregue{background:#d1fae5;color:#047857}
+@media(max-width:760px){#app{flex-direction:column}.sidebar{width:100%}}
