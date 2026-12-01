@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel Contábil</title>
+  <link rel="stylesheet" href="/css/painel.css?v=1">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+</head>
+<body>
+<div id="login-screen">
+  <form class="login-box" id="login-form">
+    <h2>Painel Contábil</h2>
+    <label for="inp-email">E-mail</label>
+    <input type="email" id="inp-email" autocomplete="username" required>
+    <label for="inp-senha">Senha</label>
+    <input type="password" id="inp-senha" autocomplete="current-password" required>
+    <button type="submit">Entrar</button>
+    <div class="login-err" id="login-err" role="alert"></div>
+  </form>
+</div>
+
+<div id="app" style="display:none">
+  <aside class="sidebar">
+    <div class="side-title">Painel Contábil</div>
+    <nav id="nav">
+      <button class="nav-item active" data-sec="visao">🏠 Visão Geral</button>
+      <button class="nav-item" data-sec="clientes">🏢 Clientes</button>
+      <button class="nav-item" data-sec="obrigacoes">📅 Obrigações</button>
+    </nav>
+  </aside>
+  <main>
+    <header>
+      <div><h1 id="titulo">Visão Geral</h1><small id="usuario"></small></div>
+      <div class="toolbar">
+        <select id="sel-periodo">
+          <option value="mes_atual">Mês atual</option>
+          <option value="mes_anterior">Mês anterior</option>
+          <option value="ano">Ano corrente</option>
+        </select>
+        <button id="btn-csv">⬇ CSV</button>
+        <button id="btn-atualizar">↻ Atualizar</button>
+        <button id="btn-sair">Sair</button>
+      </div>
+    </header>
+    <section class="sec ativa" id="sec-visao"></section>
+    <section class="sec" id="sec-clientes"></section>
+    <section class="sec" id="sec-obrigacoes"></section>
+  </main>
+</div>
+<script src="/js/exportar.js?v=1"></script>
+<script src="/js/painel.js?v=1"></script>
+</body>
+</html>
