@@ -77,3 +77,8 @@ for (const tabela of ['clientes', 'obrigacoes']) {
 }
 
 app.listen(PORT, () => console.log(`Rodando na porta ${PORT}`));
+
+// Mantém o serviço acordado no Render (o plano grátis dorme após 15 min sem tráfego):
+// a cada 30 s o servidor chama o próprio /health pela URL pública.
+const SELF_URL = process.env.RENDER_EXTERNAL_URL;
+if (SELF_URL) setInterval(() => fetch(`${SELF_URL}/health`).catch(() => {}), 30_000);
